@@ -350,9 +350,13 @@ def pil_to_kao(pil: Image.Image, allowed_compressions: list[CommonAtType] | None
     img_dim = KAO_IMG_METAPIXELS_DIM * KAO_IMG_IMG_DIM
     if pil.width != img_dim or pil.height != img_dim:
         raise ValueError(f(_("Can not convert PIL image to Kao: Image dimensions must be {img_dim}x{img_dim}px.")))
-    if pil.mode != "P" or pil.palette.mode != "RGB" or len(pil.palette.palette) != 16 * 3:
-        pil = simple_quant(pil, False)
-    new_palette = bytearray(pil.palette.palette)
+    if pil.mode != "P":
+        pil_palette = pil.palette
+        if pil_palette is None or pil_palette.mode != "RGB" or len(pil_palette.palette) != 16 * 3:
+            pil = simple_quant(pil, False)
+    pil_palette = pil.palette
+    assert pil_palette is not None
+    new_palette = bytearray(pil_palette.palette)
 
     # We have to cut the image back into this annoying tiling format :(
     new_img_size = int(img_dim * img_dim / 2)

@@ -447,7 +447,7 @@ class Bma(BmaProtocol[Bpa, Bpc, Bpl]):
             for ppal_ani in range(0, len(bpl.animation_palette)):
                 current_img = old_images[old_images_i].copy()
                 # Switch out the palette with that from the palette animation
-                pal_for_frame = itertools.chain.from_iterable(bpl.apply_palette_animations(ppal_ani))
+                pal_for_frame = list(itertools.chain.from_iterable(bpl.apply_palette_animations(ppal_ani)))
                 current_img.putpalette(pal_for_frame)
                 final_images.append(current_img)
                 old_images_i += 1

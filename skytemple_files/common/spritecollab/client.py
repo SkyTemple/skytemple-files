@@ -545,8 +545,8 @@ class SpriteCollabSession:
                         if actions_for_this_form is None or name in actions_for_this_form:
                             sleep_found = sleep_found or name == "sleep"
                             event_sleep_found = event_sleep_found or name == "eventsleep"
-                            wake_requested = wake_requested or name == "wake"
-                            laying_requested = laying_requested or name == "laying"
+                            wake_found = wake_found or name == "wake"
+                            laying_found = laying_found or name == "laying"
                             new_actions.append(action)
                             if action.find("Index") is not None:
                                 idx = int(action.find("Index").text)  # type: ignore

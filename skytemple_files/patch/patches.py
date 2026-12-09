@@ -151,6 +151,7 @@ from skytemple_files.patch.handler.stat_disp import ChangeMoveStatDisplayPatchHa
 from skytemple_files.patch.handler.sprite_size import SpriteSizePatchHandler
 from skytemple_files.patch.handler.support_atupx import AtupxSupportPatchHandler
 from skytemple_files.patch.handler.team_stats_pain import TeamStatsPainPatchHandler
+from skytemple_files.patch.handler.uncap_hp import UncapHpPatchHandler
 from skytemple_files.patch.handler.unused_dungeon_chance import UnusedDungeonChancePatch
 
 CORE_PATCHES_BASE_DIR = os.path.join(get_resources_dir(), "patches")
@@ -217,6 +218,7 @@ class PatchType(Enum):
     FAST_CHIMECHO = FastChimechoPatchHandler
     FIX_QS_SPRITE_GLITCH = FixQuicksaveSpriteGlitchPatchHandler
     TEAM_STATS_PAIN = TeamStatsPainPatchHandler
+    UNCAP_HP = UncapHpPatchHandler
 
 
 class Patcher:

@@ -85,6 +85,73 @@
 .org DisplayUiMaxHpCap
 	.word MaxHpCap
 
+.org UpdateDungeonDisplayMaxHpCap
+	.word MaxHpCap
+
+.org ApplyStealthRockTrapEffectMaxHpCap
+	.word MaxHpCap
+
+.org UseThrowableItemMaxHpCap
+	.word MaxHpCap
+
+.org InitTeamMemberMaxHpCap
+	.word MaxHpCap
+
+.org CalcTypeBasedDamageEffectsMaxHpCap1
+	.word MaxHpCap
+
+.org CalcTypeBasedDamageEffectsMaxHpCap2
+	.word MaxHpCap
+
+.org EndOfTurnMaxHpCap
+	.word MaxHpCap
+
+.org MoveHitCheckMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveDamageWithRecoilMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveDoubleEdgeMaxHpCap
+	.word MaxHpCap
+
+.org DoMovePresentMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveStruggleMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveBrineMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveFlareBlitzMaxHpCap
+	.word MaxHpCap
+
+.org DoMoveHeadSmashMaxHpCap
+	.word MaxHpCap
+
+; Instructions loading 999 into r0 (rsb r0, r3, #0x3e8 or shared literal pool in ApplyDamage)
+.org RunDungeonRestoreHpMaxHpCap
+	bl LoadMaxHpCapR0Stub
+
+.org ApplyDamageReviveMaxHpCap1
+	bl LoadMaxHpCapR0Stub
+
+.org ApplyDamageReviveMaxHpCap2
+	bl LoadMaxHpCapR0Stub
+
+.org ApplyDamageReviveMaxHpCap3
+	bl LoadMaxHpCapR0Stub
+
+.org OpenMenuRestoreHpMaxHpCap
+	bl LoadMaxHpCapR0Stub
+
+; InitOtherMonsterData: replaces `rsb lr, r6, #0x3e8; cmp r5, lr; movgt r5, lr`
+.org InitOtherMonsterDataMaxHpCap
+	bl ClampR5ToMaxHpCapStub
+	nop
+	nop
+
 ; Shift player HP bar right (+18px: 0x90 -> 0xA2) and narrow max width (0x70 -> 0x5A)
 ; so 4-digit HP values (HPxxxx/xxxx) never touch the green/orange bar.
 ; Patch only the immediate low byte so region register differences (e.g. EU r4/r9) stay intact.

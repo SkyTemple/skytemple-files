@@ -1,4 +1,4 @@
-#  Copyright 2020-2025 SkyTemple Contributors
+#  Copyright 2020-2026 SkyTemple Contributors
 #
 #  This file is part of SkyTemple.
 #
@@ -57,17 +57,22 @@ class UncapHpPatchHandler(AbstractPatchHandler, DependantPatch):
     def description(self) -> str:
         return _(
             "Raises the maximum HP cap from 999 to MaxHpCap (default 9999) for dungeon enemies, "
-            "bosses, the player, and recruited allies, widens monster save serialization for "
-            "max_hp from 10 to 16 bits, and adjusts the dungeon HUD HP bar to fit 4-digit values."
+            "bosses, the player, and recruited allies across dungeon gameplay, move effects, "
+            "dungeon menus, and Luminous Spring evolution, widens monster and active-team HP "
+            "save serialization from 10 to 16 bits, and adjusts the dungeon HUD HP bar to fit "
+            "4-digit values.\n"
+            "WARNING: Widening HP fields changes the regular save bitstream layout (also written "
+            "during quicksaves). Existing save files created before applying this patch will be "
+            "incompatible and fail to load; a new save file is required."
         )
 
     @property
     def author(self) -> str:
-        return "SkempleProject"
+        return "Anonymous"
 
     @property
     def version(self) -> str:
-        return "2.1.0"
+        return "0.1.0"
 
     def depends_on(self) -> list[str]:
         return ["ExtraSpace"]

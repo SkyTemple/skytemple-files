@@ -27,3 +27,6 @@
 
 .org WriteHelperMonsterForSaveMaxHpBits
 	mov r2, #0x10
+
+.org AiMovementMaxHpCap
+	.word MaxHpCap

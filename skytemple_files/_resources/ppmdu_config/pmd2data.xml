@@ -1391,8 +1391,14 @@
           <OpenBin filepath="arm9.bin">
             <Include filename="anonymous_asm_mods/uncap_hp/selector_arm9.asm"/>
           </OpenBin>
+          <OpenBin filepath="overlay/overlay_0016.bin">
+            <Include filename="anonymous_asm_mods/uncap_hp/selector_overlay16.asm"/>
+          </OpenBin>
           <OpenBin filepath="overlay/overlay_0029.bin">
             <Include filename="anonymous_asm_mods/uncap_hp/selector_overlay29.asm"/>
+          </OpenBin>
+          <OpenBin filepath="overlay/overlay_0031.bin">
+            <Include filename="anonymous_asm_mods/uncap_hp/selector_overlay31.asm"/>
           </OpenBin>
           <OpenBin filepath="overlay/overlay_0036.bin">
             <Include filename="anonymous_asm_mods/uncap_hp/selector_overlay36.asm"/>

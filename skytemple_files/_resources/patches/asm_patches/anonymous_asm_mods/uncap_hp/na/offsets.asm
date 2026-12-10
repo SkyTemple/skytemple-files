@@ -5,8 +5,12 @@
 .ifndef UNCAP_HP_OFFSETS
 .definelabel UNCAP_HP_OFFSETS, 1
 
-; arm9
+; overlay36 stubs
 .definelabel ModifyHpStatCapStub, 0x023A8C80
+.definelabel LoadMaxHpCapR0Stub, 0x023A8C88
+.definelabel ClampR5ToMaxHpCapStub, 0x023A8C90
+
+; arm9
 .definelabel ModifyHpStatCap, 0x02054FD4
 .definelabel CopyMonsterToStreamMaxHpBits, 0x020593AC
 .definelabel CopyMonsterFromStreamMaxHpBits, 0x020594D4
@@ -17,6 +21,11 @@
 .definelabel CreateMonsterSummaryFromTeamMemberMaxHpCap, 0x0205B004
 .definelabel ReadHelperMonsterFromSaveMaxHpBits, 0x0205BE78
 .definelabel WriteHelperMonsterForSaveMaxHpBits, 0x0205C07C
+.definelabel AiMovementMaxHpCap, 0x020B662C
+
+; overlay16
+.definelabel EvolutionMaxHpCap1, 0x0238B118
+.definelabel EvolutionMaxHpCap2, 0x0238C118
 
 ; overlay29
 .definelabel UpdateStatusIconFlagsMaxHpCap, 0x022E3DD0
@@ -58,4 +67,33 @@
 .definelabel DisplayUiBarX3, 0x02335DC0
 .definelabel DisplayUiBarX4, 0x02335E38
 .definelabel DisplayUiBarX5, 0x02335E40
+
+.definelabel UpdateDungeonDisplayMaxHpCap, 0x022E342C
+.definelabel ApplyStealthRockTrapEffectMaxHpCap, 0x022EEEDC
+.definelabel UseThrowableItemMaxHpCap, 0x022F5DAC
+.definelabel InitTeamMemberMaxHpCap, 0x022FD9D0
+.definelabel CalcTypeBasedDamageEffectsMaxHpCap1, 0x0230B7B8
+.definelabel CalcTypeBasedDamageEffectsMaxHpCap2, 0x0230BBA8
+.definelabel EndOfTurnMaxHpCap, 0x02310AB4
+.definelabel MoveHitCheckMaxHpCap, 0x02324020
+.definelabel DoMoveDamageWithRecoilMaxHpCap, 0x02328008
+.definelabel DoMoveDoubleEdgeMaxHpCap, 0x023289F4
+.definelabel DoMovePresentMaxHpCap, 0x0232B364
+.definelabel DoMoveStruggleMaxHpCap, 0x0232C278
+.definelabel DoMoveBrineMaxHpCap, 0x0232D734
+.definelabel DoMoveFlareBlitzMaxHpCap, 0x0232E24C
+.definelabel DoMoveHeadSmashMaxHpCap, 0x0232E55C
+
+.definelabel RunDungeonRestoreHpMaxHpCap, 0x022E04FC
+.definelabel InitOtherMonsterDataMaxHpCap, 0x022FBE84
+.definelabel ApplyDamageReviveMaxHpCap1, 0x02309E40
+.definelabel ApplyDamageReviveMaxHpCap2, 0x0230A108
+.definelabel ApplyDamageReviveMaxHpCap3, 0x0230A360
+.definelabel OpenMenuRestoreHpMaxHpCap, 0x0234EE30
+
+; overlay31
+.definelabel DrawDungeonMenuStatusWindowMaxHpCap, 0x02382AB4
+.definelabel TeamMenuListMaxHpCap, 0x0238808C
+.definelabel TeamMenuDetailMaxHpCap, 0x0238841C
+.definelabel RestMenuUnequipMaxHpCap, 0x02388C00
 .endif

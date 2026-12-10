@@ -130,6 +130,9 @@
 .org DoMoveHeadSmashMaxHpCap
 	.word MaxHpCap
 
+.org SetDungeonReturnStatusMaxHpCap
+	.word MaxHpCap
+
 ; Instructions loading 999 into r0 (rsb r0, r3, #0x3e8 or shared literal pool in ApplyDamage)
 .org RunDungeonRestoreHpMaxHpCap
 	bl LoadMaxHpCapR0Stub
@@ -149,6 +152,25 @@
 ; InitOtherMonsterData: replaces `rsb lr, r6, #0x3e8; cmp r5, lr; movgt r5, lr`
 .org InitOtherMonsterDataMaxHpCap
 	bl ClampR5ToMaxHpCapStub
+	nop
+	nop
+
+; Fix TryRestoreHp signed 16-bit wraparound when hp + heal > 32767:
+; clamp in 32-bit before strh (r3 already holds MaxHpCap loaded from TryRestoreHpMaxHpCap).
+.org TryRestoreHpClamp
+	ldrsh r1, [r2, #0x12]
+	ldrsh r0, [r2, #0x16]
+	add r1, r1, r0
+	cmp r1, r3
+	movle r3, r1
+	ldrsh r0, [r2, #0x10]
+	add r0, r0, r5
+	cmp r0, r3
+	movgt r0, r3
+	strh r0, [r2, #0x10]
+	b TryRestoreHpClamp + 0x3C
+	nop
+	nop
 	nop
 	nop
 

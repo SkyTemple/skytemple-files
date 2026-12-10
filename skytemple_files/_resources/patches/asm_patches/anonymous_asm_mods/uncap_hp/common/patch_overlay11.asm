@@ -1,0 +1,2 @@
+.org GroundTopScreenTeamStatusMaxHpCap
+	.word MaxHpCap

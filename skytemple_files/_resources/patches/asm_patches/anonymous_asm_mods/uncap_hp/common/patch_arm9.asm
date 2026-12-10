@@ -30,3 +30,13 @@
 
 .org AiMovementMaxHpCap
 	.word MaxHpCap
+
+; Preserve -1 (was 999 - 1000) where the compiler reused the HpMeterIconMaxHpCap pool
+.org HpMeterIconNegOne1
+	mvn r0, #0
+
+.org HpMeterIconNegOne2
+	mvn r0, #0
+
+.org HpMeterIconMaxHpCap
+	.word MaxHpCap

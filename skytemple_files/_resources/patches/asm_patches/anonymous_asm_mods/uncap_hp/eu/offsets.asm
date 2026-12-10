@@ -11,6 +11,9 @@
 .definelabel ClampR5ToMaxHpCapStub, 0x023A8C90
 
 ; arm9
+.definelabel HpMeterIconNegOne1, 0x02045128
+.definelabel HpMeterIconNegOne2, 0x02045138
+.definelabel HpMeterIconMaxHpCap, 0x020454C0
 .definelabel ModifyHpStatCap, 0x02055350
 .definelabel CopyMonsterToStreamMaxHpBits, 0x02059728
 .definelabel CopyMonsterFromStreamMaxHpBits, 0x02059850
@@ -22,6 +25,13 @@
 .definelabel ReadHelperMonsterFromSaveMaxHpBits, 0x0205C1F4
 .definelabel WriteHelperMonsterForSaveMaxHpBits, 0x0205C3F8
 .definelabel AiMovementMaxHpCap, 0x020B6F6C
+
+; overlay10
+.definelabel RestHpRestoration, 0x022C4EF8
+.definelabel HealingWishHpRestoration, 0x022C504C
+
+; overlay11
+.definelabel GroundTopScreenTeamStatusMaxHpCap, 0x022DCFFC
 
 ; overlay16
 .definelabel EvolutionMaxHpCap1, 0x0238BC58
@@ -90,6 +100,8 @@
 .definelabel ApplyDamageReviveMaxHpCap2, 0x0230AB24
 .definelabel ApplyDamageReviveMaxHpCap3, 0x0230AD90
 .definelabel OpenMenuRestoreHpMaxHpCap, 0x0234FA3C
+.definelabel SetDungeonReturnStatusMaxHpCap, 0x022ED8F0
+.definelabel TryRestoreHpClamp, 0x02315CF4
 
 ; overlay31
 .definelabel DrawDungeonMenuStatusWindowMaxHpCap, 0x023836B4

@@ -616,7 +616,7 @@ class Pmd2AsmPatchesConstantsXmlReader:
         options = []
         for e_option in e_param:
             if e_option.tag == "Option":
-                value_type = Pmd2PatchParameterType(e_param.attrib["type"])
+                value_type = Pmd2PatchParameterType(e_option.attrib["type"])
                 options.append(
                     Pmd2PatchParameterOption(
                         type=value_type,

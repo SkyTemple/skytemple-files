@@ -124,7 +124,7 @@ class AppraiseAllPatchHandler(AbstractPatchHandler):
                 overlay_size = OVERLAY25_INITAL_SIZE_JP
 
         param = self.get_parameters()
-        if param["ReplaceStrings"] == "1":
+        if param["ReplaceStrings"] == 1:
             # Change dialogue
             for lang in config.string_index_data.languages:
                 filename = "MESSAGE/" + lang.filename

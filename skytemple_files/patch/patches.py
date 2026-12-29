@@ -312,7 +312,7 @@ class Patcher:
                     val = config[param.name]
                     found = False
                     for option in param.options:  # type: ignore
-                        if not isinstance(val, type(option.value)) or option.value != val:
+                        if type(val) is not type(option.value) or option.value != val:
                             continue
                         found = True
                         break

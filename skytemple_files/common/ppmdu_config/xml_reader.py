@@ -616,16 +616,25 @@ class Pmd2AsmPatchesConstantsXmlReader:
         options = []
         for e_option in e_param:
             if e_option.tag == "Option":
-                value_type = Pmd2PatchParameterType(e_option.attrib["type"])
+                raw_option_type = e_option.attrib.get("type", Pmd2PatchParameterType.STRING.value)
+                try:
+                    value_type = Pmd2PatchParameterType(raw_option_type)
+                except ValueError as err:
+                    raise ParseError(f"Unsupported patch parameter option type '{raw_option_type}'") from err
+                if value_type not in (Pmd2PatchParameterType.INTEGER, Pmd2PatchParameterType.STRING):
+                    raise ParseError(f"Unsupported patch parameter option type '{raw_option_type}'")
+                option_text = e_option.text or ""
+                if value_type == Pmd2PatchParameterType.INTEGER:
+                    if not option_text.strip():
+                        raise ParseError("Integer patch parameter option requires a value.")
+                    option_value: int | str = Pmd2XmlReader.xml_int(option_text)
+                else:
+                    option_value = option_text
                 options.append(
                     Pmd2PatchParameterOption(
                         type=value_type,
-                        value=(
-                            Pmd2XmlReader.xml_int(e_option.text)
-                            if value_type == Pmd2PatchParameterType.INTEGER
-                            else e_option.text
-                        ),
-                        label=(e_option.attrib["label"] if "label" in e_option.attrib else e_option.attrib["value"]),
+                        value=option_value,
+                        label=e_option.attrib.get("label", e_option.attrib.get("value", option_text)),
                     )
                 )
         param_type = Pmd2PatchParameterType(e_param.attrib["type"])

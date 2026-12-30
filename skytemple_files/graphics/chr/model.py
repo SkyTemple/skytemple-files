@@ -92,7 +92,9 @@ class Chr(AutoString):
                         )
                     )
                 )
-        self.set_palette_raw(list(img.palette.palette))
+        img_palette = img.palette
+        assert img_palette is not None
+        self.set_palette_raw(list(img_palette.palette))
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Chr):

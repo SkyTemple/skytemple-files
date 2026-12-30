@@ -11,13 +11,12 @@ authors = [
 ]
 description = "Python library to edit the ROM of Pokémon Mystery Dungeon Explorers of Sky"
 readme = "README.rst"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["rom-hacking", "game-modding", "skytemple"]
 license = {text = "GPL-3.0-or-later"}
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -26,7 +25,7 @@ dependencies = [
     "pmdsky-debug-py == 10.0.48",
     "ndspy >= 3.0.0",
     "range-typed-integers >= 1.0.1",
-    "Pillow >= 6.1.0",
+    "Pillow >= 13.0.0",
     "appdirs >= 1.4.0",
     "explorerscript >= 0.2.2, < 0.3.0",
     "skytemple-rust >= 1.8.5, < 1.9.0",

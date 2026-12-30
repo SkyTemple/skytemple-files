@@ -129,6 +129,7 @@ class SpriteBotSheet:
                     continue
                 first_pos = (xx * PORTRAIT_SIZE, yy * PORTRAIT_SIZE)
                 first_pixel = in_data[first_pos[1] * img.size[0] + first_pos[0]]
+                assert isinstance(first_pixel, tuple)
                 occupied[xx][yy] = first_pixel[3] > 0
 
                 is_rogue = False
@@ -136,6 +137,7 @@ class SpriteBotSheet:
                     for my in range(PORTRAIT_SIZE):
                         cur_pos = (first_pos[0] + mx, first_pos[1] + my)
                         cur_pixel = in_data[cur_pos[1] * img.size[0] + cur_pos[0]]
+                        assert isinstance(cur_pixel, tuple)
                         cur_occupied = cur_pixel[3] > 0
                         if cur_occupied and cur_pixel[3] < 255:
                             rogue_pixels.append(cur_pos)

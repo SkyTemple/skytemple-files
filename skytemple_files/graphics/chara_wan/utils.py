@@ -81,7 +81,9 @@ def getCoveredBounds(inImg: Image.Image, max_box: Bounds | None = None) -> Bound
     datas = inImg.getdata()
     for i in range(max_box[0], max_box[2]):
         for j in range(max_box[1], max_box[3]):
-            if datas[i + j * inImg.size[0]][3] != 0:
+            pixel = datas[i + j * inImg.size[0]]
+            assert isinstance(pixel, tuple)
+            if pixel[3] != 0:
                 if i < minX:
                     minX = i
                 if i > maxX:

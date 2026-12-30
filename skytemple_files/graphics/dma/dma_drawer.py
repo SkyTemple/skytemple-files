@@ -196,14 +196,14 @@ class DmaDrawer:
             has_a_second_palette = len(dpla.colors) > 16 and len(dpla.colors[16]) > 0
 
             for fidx in range(0, number_frames):
-                pal_copy = dpl.palettes.copy()  # type: ignore
+                pal_copy = list(dpl.palettes)
                 img_copy = fimg.copy()
                 # Put palette 11
                 pal_copy[10] = dpla.get_palette_for_frame(0, fidx)
                 if has_a_second_palette:
                     # Put palette 12
                     pal_copy[11] = dpla.get_palette_for_frame(1, fidx)
-                img_copy.putpalette(itertools.chain.from_iterable(pal_copy))
+                img_copy.putpalette(list(itertools.chain.from_iterable(pal_copy)))
                 images.append(img_copy)
 
         return images

@@ -205,7 +205,9 @@ class ZMappaT(Sir0Serializable, AutoString):
                 new_masks.append(bytearray(mask_img.tobytes("raw", "P")))
         self.tiles = new_tiles
         self.masks = new_masks
-        self.palette = [x for x in memoryview(imgs[0].palette.palette)]
+        image_palette = imgs[0].palette
+        assert image_palette is not None
+        self.palette = list(image_palette.palette)
 
     def from_pil_minimized(self, imgs: list[Image.Image], masks: list[Image.Image]):
         """Replace the tile/mask data by the new ones passed in argument.
@@ -234,7 +236,9 @@ class ZMappaT(Sir0Serializable, AutoString):
                         new_masks.append(bytearray(mask_img.tobytes("raw", "P")))
         self.tiles = new_tiles
         self.masks = new_masks
-        self.palette = [x for x in memoryview(imgs[0].palette.palette)]
+        imgs0_palette = imgs[0].palette
+        assert imgs0_palette is not None
+        self.palette = list(imgs0_palette.palette)
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, ZMappaT):

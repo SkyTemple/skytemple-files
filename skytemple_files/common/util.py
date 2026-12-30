@@ -15,6 +15,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with SkyTemple.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
+from PIL.Image import Dither
 
 import atexit
 import bisect
@@ -753,23 +754,27 @@ def simple_quant(img: Image.Image, can_have_transparency: bool = True) -> Image.
     if can_have_transparency:
         if img.mode != "RGBA":
             img = img.convert("RGBA")
-        transparency_map = [px[3] == 0 for px in img.getdata()]
+        transparency_map = []
+        for px in img.get_flattened_data():
+            assert isinstance(px, tuple)
+            transparency_map.append(px[3] == 0)
     else:
         if img.mode != "RGB":
             img = img.convert("RGB")
-        transparency_map = [False for px in img.getdata()]
-    qimg = img.quantize(15, dither=0)
+        transparency_map = [False for px in img.get_flattened_data()]
+    qimg = img.quantize(15, dither=Dither.NONE)
     # Get the original palette and add the transparent color
     qimg.putpalette([0, 0, 0] + qimg.getpalette()[:762])  # type: ignore
     # Shift up all pixel values by 1 and add the transparent pixels
-    pixels = qimg.load()  # type: ignore
+    pixels = qimg.load()
+    assert pixels is not None
     k = 0
     for j in range(img.size[1]):
         for i in range(img.size[0]):
             if transparency_map[k]:
                 pixels[i, j] = 0
             else:
-                pixels[i, j] += 1
+                pixels[i, j] += 1  # type: ignore
             k += 1
     return qimg
 

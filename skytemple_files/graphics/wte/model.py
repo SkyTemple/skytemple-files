@@ -15,6 +15,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with SkyTemple.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
+from PIL.Image import Resampling
 
 import logging
 from enum import Enum
@@ -192,7 +193,7 @@ class Wte(Sir0Serializable, AutoString):
         if not self.has_image():
             assert len(self.image_data) == 0
             im = self.to_pil_palette()
-            return im.resize((im.width * 16, im.height * 16), resample=Image.NEAREST)
+            return im.resize((im.width * 16, im.height * 16), resample=Resampling.NEAREST)
 
         pixels_per_byte = 8 // self.image_type.bpp
         nb_colors = 2**self.image_type.bpp
@@ -240,7 +241,9 @@ class Wte(Sir0Serializable, AutoString):
         if discard_palette:
             self.palette = []
         else:
-            self.palette = [x for x in memoryview(img.palette.palette)]
+            img_palette = img.palette
+            assert img_palette is not None
+            self.palette = list(img_palette.palette)
         return self
 
     def _read_image(self, data: memoryview, pointer_image, image_length) -> memoryview:

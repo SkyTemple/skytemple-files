@@ -70,7 +70,9 @@ class GraphicFont(AutoString):
         self.entries = entries
         for e in entries:
             if e:
-                self.set_palette_raw(list(e.palette.palette))
+                image_palette = e.palette
+                assert image_palette is not None
+                self.set_palette_raw(list(image_palette.palette))
                 break
 
     def __eq__(self, other: object) -> bool:
